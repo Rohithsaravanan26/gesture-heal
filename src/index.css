@@ -1,0 +1,2013 @@
+/* ==================== CSS VARIABLES ==================== */
+:root {
+  --primary: #2563eb;
+  --primary-light: #dbeafe;
+  --primary-dark: #1d4ed8;
+  --secondary: #64748b;
+  --success: #22c55e;
+  --success-light: #dcfce7;
+  --danger: #ef4444;
+  --danger-light: #fee2e2;
+  --warning: #f59e0b;
+  --warning-light: #fef3c7;
+  --text: #1e293b;
+  --text-light: #64748b;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --border: #e2e8f0;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+/* ==================== RESET & BASE ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ==================== UTILITIES ==================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.btn-secondary {
+  background: var(--secondary);
+  color: white;
+}
+
+.btn-success {
+  background: var(--success);
+  color: white;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-light);
+}
+
+.btn-ghost:hover {
+  background: var(--border);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.btn-lg {
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+}
+
+.btn-xs {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.btn-emergency {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  padding: 1rem 2rem;
+  font-size: 1.25rem;
+  animation: pulse-emergency 2s infinite;
+}
+
+@keyframes pulse-emergency {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+  }
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ==================== LOADING SCREEN ==================== */
+.loading-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary-light), var(--bg));
+}
+
+.loading-content {
+  text-align: center;
+}
+
+.loading-content .logo-icon.large {
+  font-size: 4rem;
+}
+
+.loading-content h1 {
+  margin: 1rem 0;
+  color: var(--primary);
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: 50%;
+  margin: 1rem auto;
+  animation: spin 1s linear infinite;
+}
+
+/* ==================== AUTH STYLES ==================== */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--bg) 50%, #fef3c7 100%);
+}
+
+.auth-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-card-register {
+  max-width: 500px;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.auth-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.logo-icon {
+  font-size: 2rem;
+}
+
+.auth-logo h1 {
+  font-size: 1.75rem;
+  color: var(--primary);
+}
+
+.auth-subtitle {
+  color: var(--text-light);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.auth-error {
+  background: var(--danger-light);
+  color: var(--danger);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--text);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.role-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.role-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.role-btn:hover {
+  border-color: var(--primary-light);
+}
+
+.role-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.role-icon {
+  font-size: 1.5rem;
+}
+
+.auth-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  color: var(--text-light);
+}
+
+.auth-success {
+  text-align: center;
+  padding: 2rem;
+}
+
+.success-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+/* ==================== DASHBOARD STYLES ==================== */
+.dashboard {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-left h1 {
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-greeting {
+  color: var(--text-light);
+  font-size: 0.875rem;
+}
+
+.status-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.status-toggle.online {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.status-toggle.offline {
+  background: var(--border);
+  color: var(--text-light);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Mode Selector */
+.mode-selector-container {
+  padding: 2rem;
+  text-align: center;
+}
+
+.mode-selector-container h2 {
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+
+.mode-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.mode-card {
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.mode-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.mode-card.offline-mode:hover {
+  border-color: var(--warning);
+}
+
+.mode-card.online-mode:hover {
+  border-color: var(--primary);
+}
+
+.mode-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.mode-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.mode-card p {
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+}
+
+.mode-desc {
+  font-size: 0.875rem;
+  color: var(--secondary);
+}
+
+/* Emergency Section */
+.emergency-section {
+  padding: 0 2rem 1rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.btn-emergency {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.emergency-subtitle {
+  font-size: 0.875rem;
+  font-weight: normal;
+  opacity: 0.9;
+}
+
+/* Dashboard Sections */
+.dashboard-section {
+  padding: 1.5rem 2rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.dashboard-section h2 {
+  font-size: 1.125rem;
+  color: var(--text);
+}
+
+/* Doctors Grid */
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.doctor-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.doctor-avatar {
+  position: relative;
+}
+
+.doctor-avatar img,
+.avatar-placeholder {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  background: var(--primary-light);
+}
+
+.online-badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--success);
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+.doctor-info {
+  flex: 1;
+}
+
+.doctor-info h3 {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.specialization {
+  font-size: 0.875rem;
+  color: var(--text-light);
+}
+
+/* Appointments */
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.appointment-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.apt-time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+}
+
+.apt-date {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.apt-hour {
+  color: var(--primary);
+  font-size: 0.875rem;
+}
+
+.apt-info {
+  flex: 1;
+}
+
+.apt-info h4 {
+  margin-bottom: 0.25rem;
+}
+
+.apt-notes {
+  font-size: 0.875rem;
+  color: var(--text-light);
+}
+
+.apt-status {
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.apt-status.status-pending {
+  background: var(--warning-light);
+  color: var(--warning);
+}
+
+.apt-status.status-approved {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.apt-status.status-rejected {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.apt-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.apt-patient {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.apt-patient .avatar {
+  font-size: 1.5rem;
+}
+
+/* Tab Navigation */
+.tab-nav {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-light);
+}
+
+.tab-btn:hover {
+  background: var(--border);
+}
+
+.tab-btn.active {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.badge {
+  background: var(--primary);
+  color: white;
+  font-size: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 10px;
+}
+
+.badge.emergency {
+  background: var(--danger);
+}
+
+/* Emergency Panel */
+.emergency-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding: 0 2rem;
+}
+
+.warning-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  margin: 0 2rem 1.5rem;
+  background: var(--warning-light);
+  border-radius: var(--radius-sm);
+}
+
+.emergency-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0 2rem;
+}
+
+.emergency-card {
+  background: linear-gradient(135deg, #fff5f5, var(--card-bg));
+  border: 2px solid var(--danger-light);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.emergency-pulse {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--danger);
+  animation: pulse-bar 1.5s infinite;
+}
+
+@keyframes pulse-bar {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.emergency-info {
+  flex: 1;
+}
+
+.emergency-info h3 {
+  color: var(--danger);
+  margin-bottom: 0.5rem;
+}
+
+.patient-name {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.distance,
+.time {
+  font-size: 0.875rem;
+  color: var(--text-light);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-light);
+}
+
+.empty-state.large {
+  padding: 4rem 2rem;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  color: var(--text-light);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  font-size: 1.25rem;
+}
+
+.close-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--border);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.booking-doctor-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ==================== SIGNSPEAK STYLES ==================== */
+.signspeak-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.signspeak-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.offline-badge {
+  background: var(--warning-light);
+  color: var(--warning);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.header-spacer {
+  width: 60px;
+}
+
+.signspeak-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .signspeak-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.camera-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.video-container {
+  position: relative;
+  background: #1a1a2e;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+
+.camera-feed {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.landmark-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.camera-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: white;
+}
+
+.camera-error {
+  text-align: center;
+}
+
+.stop-camera-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.5rem 1rem;
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.detection-result {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.gesture-badge {
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.phrase-output {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.confidence-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.confidence-fill {
+  height: 100%;
+  background: var(--success);
+  transition: width 0.3s;
+}
+
+.history-section {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.history-section h2 {
+  margin-bottom: 1rem;
+}
+
+.empty-history {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-light);
+}
+
+.phrase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.phrase-item {
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+}
+
+.phrase-gesture {
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.phrase-text {
+  margin-bottom: 0.25rem;
+}
+
+.phrase-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.phrase-time {
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+.signs-reference {
+  padding: 1rem 1.5rem;
+  background: var(--card-bg);
+  border-top: 1px solid var(--border);
+}
+
+.signs-reference h3 {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  margin-bottom: 0.75rem;
+}
+
+.signs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.5rem;
+}
+
+.sign-ref-item {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+  background: var(--bg);
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.sign-name {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.sign-phrase {
+  color: var(--text-light);
+}
+
+/* ==================== VIDEO CALL STYLES ==================== */
+.video-call-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0f172a;
+}
+
+.call-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: #1e293b;
+  color: white;
+}
+
+.call-status span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status.connecting {
+  color: var(--warning);
+}
+
+.status.waiting {
+  color: var(--warning);
+}
+
+.status.active {
+  color: var(--success);
+}
+
+.call-info {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.call-timer {
+  font-family: monospace;
+}
+
+.call-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.doctor-call .call-content {
+  grid-template-columns: 2fr 1fr;
+}
+
+@media (max-width: 900px) {
+  .doctor-call .call-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.video-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.video-wrapper {
+  position: relative;
+  background: #1e293b;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 16/9;
+}
+
+.self-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gesture-overlay {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  color: white;
+}
+
+.gesture-label {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.gesture-confidence {
+  margin-top: 0.5rem;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.gesture-confidence .confidence-bar {
+  height: 100%;
+  background: var(--success);
+}
+
+.messages-section {
+  background: #1e293b;
+  border-radius: var(--radius);
+  padding: 1rem;
+  color: white;
+}
+
+.messages-section h3 {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.messages-list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.empty-messages {
+  text-align: center;
+  padding: 2rem;
+  color: #64748b;
+}
+
+.message {
+  padding: 0.75rem 1rem;
+  background: #334155;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.5rem;
+}
+
+.message.doctor-message {
+  border-left: 3px solid var(--primary);
+}
+
+.message-content {
+  display: block;
+  font-weight: 500;
+}
+
+.message-time {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.quick-phrases-section {
+  background: #1e293b;
+  border-radius: var(--radius);
+  padding: 1rem;
+  color: white;
+}
+
+.quick-phrases-section h3 {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.quick-phrases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.quick-phrase-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: #334155;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quick-phrase-btn:hover {
+  background: #475569;
+  border-color: var(--primary);
+}
+
+.phrase-icon {
+  font-size: 1.25rem;
+}
+
+.phrase-text {
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+/* Doctor Call Specific */
+.gestures-panel {
+  background: #1e293b;
+  border-radius: var(--radius);
+  padding: 1rem;
+  color: white;
+}
+
+.gesture-list {
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.no-gestures {
+  color: #64748b;
+  text-align: center;
+  padding: 1rem;
+}
+
+.gesture-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  background: #334155;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.5rem;
+}
+
+.gesture-time {
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+.controls-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.quick-responses {
+  background: #1e293b;
+  border-radius: var(--radius);
+  padding: 1rem;
+  color: white;
+}
+
+.quick-responses h3 {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.response-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.response-btn {
+  padding: 0.75rem;
+  background: #334155;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  color: white;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+
+.response-btn.question:hover {
+  border-color: var(--warning);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.response-btn.instruction:hover {
+  border-color: var(--primary);
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.chat-panel {
+  background: #1e293b;
+  border-radius: var(--radius);
+  padding: 1rem;
+  color: white;
+  flex: 1;
+}
+
+.chat-messages {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.no-messages {
+  color: #64748b;
+  text-align: center;
+  padding: 1rem;
+}
+
+.chat-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.chat-message.sent {
+  background: rgba(37, 99, 235, 0.2);
+  margin-left: 1rem;
+}
+
+.chat-message.received {
+  background: #334155;
+  margin-right: 1rem;
+}
+
+.message-type-icon {
+  font-size: 0.875rem;
+}
+
+/* Sign Video Overlay */
+.sign-video-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.sign-video-modal {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  width: 90%;
+  max-width: 600px;
+  overflow: hidden;
+}
+
+.video-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: var(--primary);
+  color: white;
+}
+
+.sign-video-modal .video-container {
+  aspect-ratio: 16/9;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sign-video-modal video {
+  width: 100%;
+  height: 100%;
+}
+
+.sign-video-modal .video-placeholder {
+  text-align: center;
+  color: #666;
+}
+
+.sign-video-modal .video-placeholder span {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.patient-video .video-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #64748b;
+}
+
+.placeholder-icon {
+  font-size: 3rem;
+  opacity: 0.5;
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+/* Gesture Panel Styles */
+.gestures-panel {
+  background: #1e293b;
+  border-radius: var(--radius);
+  padding: 1rem;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.gesture-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.gesture-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.gesture-item.latest {
+  opacity: 1;
+  background: var(--primary);
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+  font-weight: bold;
+  font-size: 1.1em;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.gesture-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gesture-time {
+  font-size: 0.8em;
+  opacity: 0.8;
+}
+
+.no-gestures {
+  text-align: center;
+  opacity: 0.5;
+  padding: 1rem;
+}
+
+/* ==================== MOBILE RESPONSIVE STYLES ==================== */
+
+/* Tablet Breakpoint */
+@media (max-width: 768px) {
+
+  /* Header */
+  .dashboard-header {
+    padding: 0.75rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .header-left h1 {
+    font-size: 1rem;
+  }
+
+  .user-greeting {
+    display: none;
+  }
+
+  /* Dashboard Sections */
+  .dashboard-section {
+    padding: 1rem;
+  }
+
+  .mode-selector-container {
+    padding: 1rem;
+  }
+
+  .mode-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .mode-card {
+    padding: 1.5rem;
+  }
+
+  .mode-icon {
+    font-size: 2.5rem;
+  }
+
+  /* Emergency Section */
+  .emergency-section {
+    padding: 0 1rem 1rem;
+  }
+
+  /* Doctors Grid */
+  .doctors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-card {
+    padding: 1rem;
+  }
+
+  /* Appointments */
+  .appointment-card {
+    flex-wrap: wrap;
+  }
+
+  .apt-time {
+    min-width: auto;
+  }
+
+  /* Tab Navigation */
+  .tab-nav {
+    padding: 0.75rem 1rem;
+    overflow-x: auto;
+  }
+
+  .tab-btn {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  /* Emergency Panel */
+  .emergency-header,
+  .warning-banner,
+  .emergency-list {
+    padding: 0 1rem;
+  }
+
+  .warning-banner {
+    margin: 0 1rem 1rem;
+  }
+
+  .emergency-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  /* Auth */
+  .auth-container {
+    padding: 1rem;
+  }
+
+  .auth-card {
+    padding: 1.5rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Video Call */
+  .call-container {
+    flex-direction: column;
+  }
+
+  .call-main,
+  .call-sidebar {
+    width: 100%;
+    max-width: none;
+  }
+
+  .call-sidebar {
+    max-height: 50vh;
+  }
+
+  .patient-video-container {
+    height: 300px;
+  }
+
+  .video-grid {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .patient-video,
+  .self-video {
+    height: 250px;
+  }
+
+  .call-actions {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .call-actions .btn {
+    flex: 1;
+    min-width: 100px;
+  }
+
+  /* SignSpeak */
+  .signspeak-container {
+    padding: 0;
+  }
+
+  .signspeak-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .signspeak-content {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .camera-section {
+    width: 100%;
+  }
+
+  .video-container {
+    max-width: 100%;
+  }
+
+  .history-section {
+    width: 100%;
+    max-height: 300px;
+  }
+
+  .signs-reference {
+    padding: 1rem;
+  }
+
+  .signs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Quick Response Buttons */
+  .quick-buttons {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  .quick-btn {
+    padding: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  /* Messages Section */
+  .messages-section {
+    padding: 0.75rem;
+  }
+
+  .doctor-questions {
+    gap: 0.5rem;
+  }
+
+  .question-btn {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  /* Modal */
+  .modal {
+    width: 95%;
+    margin: 1rem;
+  }
+}
+
+/* Mobile Breakpoint */
+@media (max-width: 480px) {
+
+  /* Base */
+  body {
+    font-size: 14px;
+  }
+
+  /* Buttons */
+  .btn {
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .btn-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .btn-emergency {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  /* Header */
+  .dashboard-header {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .header-left {
+    gap: 0.5rem;
+  }
+
+  .logo-icon {
+    font-size: 1.5rem;
+  }
+
+  .header-left h1 {
+    font-size: 0.9rem;
+  }
+
+  /* Mode Cards */
+  .mode-card {
+    padding: 1.25rem;
+  }
+
+  .mode-card h3 {
+    font-size: 1.25rem;
+  }
+
+  .mode-icon {
+    font-size: 2rem;
+  }
+
+  /* Doctor Cards */
+  .doctor-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .doctor-card .btn {
+    width: 100%;
+  }
+
+  /* Appointment Cards */
+  .appointment-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+
+  .apt-actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Video Call */
+  .call-header {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .call-info h2 {
+    font-size: 0.9rem;
+  }
+
+  .patient-video-container {
+    height: 220px;
+  }
+
+  .self-video-preview {
+    width: 80px;
+    height: 100px;
+    bottom: 10px;
+    right: 10px;
+  }
+
+  .video-section .video-wrapper {
+    height: 250px !important;
+  }
+
+  /* Gestures Panel */
+  .gestures-panel {
+    padding: 0.75rem;
+  }
+
+  .gesture-item {
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  /* Quick Response */
+  .quick-response h4 {
+    font-size: 0.875rem;
+  }
+
+  .quick-buttons {
+    gap: 0.375rem;
+  }
+
+  .quick-btn {
+    padding: 0.625rem;
+    font-size: 0.75rem;
+  }
+
+  /* Auth */
+  .auth-card {
+    padding: 1.25rem;
+  }
+
+  .auth-logo h1 {
+    font-size: 1.5rem;
+  }
+
+  .role-selector {
+    grid-template-columns: 1fr;
+  }
+
+  /* SignSpeak */
+  .detection-result {
+    padding: 0.75rem;
+  }
+
+  .gesture-badge {
+    font-size: 1rem;
+  }
+
+  .phrase-output {
+    font-size: 0.875rem;
+  }
+
+  .phrase-list {
+    max-height: 200px;
+  }
+
+  .phrase-item {
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  /* Tab Navigation */
+  .tab-btn {
+    padding: 0.5rem 0.625rem;
+    font-size: 0.75rem;
+  }
+
+  .badge {
+    font-size: 0.625rem;
+    padding: 0.1rem 0.375rem;
+  }
+
+  /* Empty States */
+  .empty-icon {
+    font-size: 2rem;
+  }
+
+  .empty-state p {
+    font-size: 0.875rem;
+  }
+
+  /* Section Headers */
+  .dashboard-section h2 {
+    font-size: 1rem;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+
+  .btn,
+  .mode-card,
+  .doctor-card button,
+  .tab-btn,
+  .quick-btn,
+  .question-btn {
+    min-height: 44px;
+  }
+
+  /* Remove hover effects on touch devices */
+  .mode-card:hover {
+    transform: none;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Prevent horizontal scroll */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+#root {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.dashboard,
+.auth-container,
+.signspeak-container,
+.call-container,
+.patient-dashboard,
+.doctor-dashboard {
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+}
+
+/* Fix video call mobile overflow */
+@media (max-width: 768px) {
+  .call-content {
+    width: 100%;
+    overflow-x: hidden;
+    padding: 0;
+  }
+
+  .video-section {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .messages-section {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .quick-response {
+    width: 100%;
+    max-width: 100%;
+    padding: 0.75rem;
+  }
+}
